@@ -2,9 +2,15 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PropertyController;
 
 Route::get('/', function () {
     return view('welcome');
+});
+
+Route::middleware('auth')->group(function(){
+    Route::get('/properties/create',[PropertyController::class,'create']);
+    Route::post('/properties',[PropertyController::class,'store']);
 });
 
 Route::get('/dashboard', function () {

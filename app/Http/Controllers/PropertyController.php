@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Property;
+
+class PropertyController extends Controller
+{
+    public function create(){
+        return view('properties.create');
+    }
+    public function store(Request $request){
+
+        Property::create([
+            'user_id'=>auth()->id(),
+            'title'=> $request->title,
+            'description'=> $request->description,
+            'location'=> $request->location,
+            'price'=> $request->price,
+            'contact_number'=> $request->contact_number,
+            'property_image'=>null,
+        ]);
+        return redirect('/properties/create');
+    }
+}
