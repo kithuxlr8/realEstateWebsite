@@ -22,7 +22,8 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/properties',[PropertyController::class,'index']);
-    
+    Route::get('/my-properties',[PropertyController::class,'myProperties']);
+    Route::get('/properties/{property}/edit',[PropertyController::class,'edit']);
 });
 
 

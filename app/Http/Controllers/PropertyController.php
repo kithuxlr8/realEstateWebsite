@@ -28,4 +28,16 @@ class PropertyController extends Controller
         $properties = Property::with('user')->get();
         return view('properties.index',compact('properties'));
     }
+
+    public function myProperties(){
+        $properties = Property::where('user_id',auth()->id())->get();
+        return view('properties.my-properties',compact('properties'));
+    }
+
+    public function edit(Property $property){
+        if($property->user_id !== auth()->id()){
+            abort(403);
+        }
+        return view('properties.edit',compact('property'));
+    }
 }
