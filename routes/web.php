@@ -24,6 +24,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/properties',[PropertyController::class,'index']);
     Route::get('/my-properties',[PropertyController::class,'myProperties']);
     Route::get('/properties/{property}/edit',[PropertyController::class,'edit']);
+    Route::put('/properties/{property}',[PropertyController::class,'update']);
+    
 });
 
 

@@ -40,4 +40,21 @@ class PropertyController extends Controller
         }
         return view('properties.edit',compact('property'));
     }
+
+    public function update(Request $request,Property $property
+    ){
+        if($property->user_id !== auth()->id()){
+            abort(403);
+        }
+        $property->update([
+            'title'=> $request->title,
+            'description'=> $request->description,
+            'location'=> $request->location,
+            'price'=> $request->price,
+            'contact_number'=> $request->contact_number,
+        ]);
+        return redirect('/my-properties');
+    }
+
+    
 }
