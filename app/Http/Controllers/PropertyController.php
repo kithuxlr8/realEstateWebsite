@@ -56,5 +56,12 @@ class PropertyController extends Controller
         return redirect('/my-properties');
     }
 
+    public function destroy(Property $property){
+        if($property->user_id !== auth()->id()){
+            abort(403);
+        }
+        $property->delete();
+        return redirect('/my-properties');
+    }
     
 }

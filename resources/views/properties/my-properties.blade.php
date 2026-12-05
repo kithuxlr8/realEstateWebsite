@@ -23,6 +23,12 @@
     <p>Contact: {{ $property->contact_number }}</p>
 
     <a href="/properties/{{$property->id}}/edit">Edit</a>
+    <form method="POST" 
+        action="/properties/{{$property->id}}" style="display:inline;">
+        @csrf
+        @method('DELETE')
+        <button type="submit">Delete</button>
+    </form>
 
 @endforeach
 </body>

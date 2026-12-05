@@ -25,7 +25,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/my-properties',[PropertyController::class,'myProperties']);
     Route::get('/properties/{property}/edit',[PropertyController::class,'edit']);
     Route::put('/properties/{property}',[PropertyController::class,'update']);
-    
+    Route::delete('/properties/{property}',[PropertyController::class,'destroy']);
 });
 
 
