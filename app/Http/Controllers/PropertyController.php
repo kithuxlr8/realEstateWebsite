@@ -11,6 +11,19 @@ class PropertyController extends Controller
         return view('properties.create');
     }
     public function store(Request $request){
+        $request->validate([
+            'title'=>'required|max:255',
+            'description'=>'required',
+            'location'=>'required|max:255',
+            'price'=>'required|numeric|min:0',
+            'contact_number'=>'required|digits_between:10,20',
+            'property_image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        ]);
+        $imagePath = null;
+        if($request->hasFile('property_image')){
+            $imagePath = $request->file('property_image')
+            ->store('property_images','public');
+        }
 
         Property::create([
             'user_id'=>auth()->id(),
@@ -19,7 +32,7 @@ class PropertyController extends Controller
             'location'=> $request->location,
             'price'=> $request->price,
             'contact_number'=> $request->contact_number,
-            'property_image'=>null,
+            'property_image'=>$imagePath,
         ]);
         return redirect('/properties/create');
     }
@@ -46,12 +59,28 @@ class PropertyController extends Controller
         if($property->user_id !== auth()->id()){
             abort(403);
         }
+         $request->validate([
+            'title'=>'required|max:255',
+            'description'=>'required',
+            'location'=>'required|max:255',
+            'price'=>'required|numeric|min:0',
+            'contact_number'=>'required|digits_between:10,20',
+            'property_image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        ]);
+
+         $imagePath = $property->property_image;;
+        if($request->hasFile('property_image')){
+            $imagePath = $request->file('property_image')
+            ->store('property_images','public');
+        }
+
         $property->update([
             'title'=> $request->title,
             'description'=> $request->description,
             'location'=> $request->location,
             'price'=> $request->price,
             'contact_number'=> $request->contact_number,
+            'property_image'=>$imagePath,
         ]);
         return redirect('/my-properties');
     }
@@ -63,5 +92,5 @@ class PropertyController extends Controller
         $property->delete();
         return redirect('/my-properties');
     }
-    
+
 }

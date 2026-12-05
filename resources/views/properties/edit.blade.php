@@ -8,6 +8,12 @@
 <body>
     <h1>Edit Property</h1>
 
+    @if($errors->any())
+        @foreach($errors->all() as $error)
+        {{ $error }}
+        @endforeach
+    @endif
+
     <form action="/properties/{{ $property->id }}" method="POST">
         @csrf
         @method('PUT')
@@ -25,7 +31,10 @@
         <input type="number" name="price" id="price" value="{{ $property->price }}"><br><br>
 
         <label for="contact_number">Contact Number:</label><br>
-        <input type="text" name="contact_number" id="contact_number" value="{{ $property->contact_number }}"><br><br>
+        <input type="number" name="contact_number" id="contact_number" value="{{ $property->contact_number }}"><br><br>
+
+        <label for="property_image">Property Image:</label><br>
+        <input type="file" name="property_image" id="property_image"><br><br>
 
         <button type="submit">Update Property</button>
     </form>

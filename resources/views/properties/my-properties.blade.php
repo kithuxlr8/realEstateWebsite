@@ -13,6 +13,9 @@
     <hr>
 
     <h3>{{ $property->title }}</h3>
+     @if($property->property_image)
+    <img src="{{asset('storage/'.$property->property_image)}}" width = "250">
+    @endif
 
     <p>{{ $property->description }}</p>
 

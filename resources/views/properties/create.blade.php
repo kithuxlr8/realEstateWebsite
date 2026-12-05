@@ -7,6 +7,13 @@
 </head>
 <body>
     <h1>Add New Property</h1>
+
+    @if($errors->any())
+        @foreach($errors->all() as $error)
+        {{ $error }}
+        @endforeach
+    @endif
+
     <form method="POST" action="/properties" enctype="multipart/form-data">
         @csrf
         <div>
@@ -20,10 +27,10 @@
             <input type="text" name= "location"><br><br>
 
             <label for="price">Price:</lable>
-            <input type="number" name= "price" step="0.01"><br><br>
+            <input type="number" name= "price"><br><br>
 
             <label for="contact_number">Contact Number:</lable>
-            <input type="text" name= "contact_number"><br><br>
+            <input type="number" name= "contact_number"><br><br>
 
             <label for="property_image">Property Image:</lable>
             <input type="file" name= "property_image"><br><br>

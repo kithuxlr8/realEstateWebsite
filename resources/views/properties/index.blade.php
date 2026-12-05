@@ -10,6 +10,10 @@
     @foreach ($properties as $property)
     <hr>
     <h2>{{ $property->title }}</h2>
+    @if($property->property_image)
+    <img src="{{asset('storage/'.$property->property_image)}}" width = "250">
+    @endif
+    
     <p>{{ $property->description }}</p>
     <p>Location: {{ $property->location }}</p>
     <p>Price: {{ $property->price }}</p>
