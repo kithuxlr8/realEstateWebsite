@@ -23,4 +23,9 @@ class PropertyController extends Controller
         ]);
         return redirect('/properties/create');
     }
+
+    public function index(){
+        $properties = Property::with('user')->get();
+        return view('properties.index',compact('properties'));
+    }
 }
